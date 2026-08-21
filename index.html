@@ -1,0 +1,4420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
+/>
+
+<title>PAINEL HEADTRICKING • SANTX SENSI</title>
+
+<meta name="theme-color" content="#080607">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HEADTRICKING">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&display=swap"
+  rel="stylesheet"
+>
+
+<style>
+
+/* =========================================================
+   CORES
+========================================================= */
+
+:root{
+
+  --bg:#050505;
+  --bg-soft:#090708;
+
+  --panel:#0d0b0c;
+  --panel-2:#121012;
+  --panel-3:#181416;
+
+  --red:#d93636;
+  --red-light:#ec5b5b;
+  --red-dark:#6f1717;
+
+  --red-soft:rgba(217,54,54,.075);
+  --red-glow:rgba(217,54,54,.17);
+
+  --line:rgba(255,255,255,.055);
+  --red-line:rgba(217,54,54,.15);
+  --red-line-2:rgba(217,54,54,.27);
+
+  --white:#f7f5f5;
+  --muted:#a19ca0;
+  --muted-2:#6f6a6e;
+
+  --green:#42e992;
+  --green-soft:rgba(66,233,146,.08);
+
+  --shadow:
+    0 20px 55px rgba(0,0,0,.47);
+
+  --ease:
+    cubic-bezier(.2,.85,.2,1);
+
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,
+body{
+  width:100%;
+  min-height:100%;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Inter,system-ui,sans-serif;
+}
+
+body{
+
+  overflow-x:hidden;
+
+  background:
+
+    radial-gradient(
+      circle at 50% -14%,
+      rgba(160,30,30,.15),
+      transparent 34%
+    ),
+
+    linear-gradient(
+      180deg,
+      #080607 0%,
+      #040404 60%,
+      #030303 100%
+    );
+
+}
+
+body::before{
+
+  content:"";
+
+  position:fixed;
+  inset:0;
+
+  pointer-events:none;
+
+  opacity:.09;
+
+  background:
+
+    linear-gradient(
+      rgba(255,255,255,.018) 1px,
+      transparent 1px
+    ),
+
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,.018) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    30px 30px;
+
+}
+
+button,
+input,
+select{
+  font:inherit;
+}
+
+button{
+  border:none;
+  outline:none;
+  cursor:pointer;
+  color:inherit;
+}
+
+input,
+select{
+  outline:none;
+}
+
+
+/* =========================================================
+   APP
+========================================================= */
+
+.app{
+  width:100%;
+  max-width:560px;
+  min-height:100dvh;
+  margin:auto;
+  position:relative;
+}
+
+
+/* =========================================================
+   ENTRADA
+========================================================= */
+
+.splash{
+
+  position:fixed;
+  inset:0;
+
+  z-index:9000;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background:
+
+    radial-gradient(
+      circle at center,
+      rgba(160,30,30,.14),
+      transparent 31%
+    ),
+
+    #050505;
+
+  transition:
+    opacity .7s ease,
+    transform .7s var(--ease),
+    visibility .7s ease;
+
+}
+
+.splash.hide{
+
+  opacity:0;
+  transform:scale(1.025);
+  visibility:hidden;
+  pointer-events:none;
+
+}
+
+.splash-content{
+
+  width:100%;
+  max-width:350px;
+
+  padding:20px;
+
+  text-align:center;
+
+  animation:
+    splashEnter .7s var(--ease);
+
+}
+
+@keyframes splashEnter{
+
+  from{
+    opacity:0;
+    transform:translateY(14px) scale(.95);
+    filter:blur(8px);
+  }
+
+  to{
+    opacity:1;
+    transform:none;
+    filter:none;
+  }
+
+}
+
+
+/* mira */
+
+.splash-symbol{
+
+  width:115px;
+  height:115px;
+
+  margin:
+    0 auto 21px;
+
+  position:relative;
+
+  display:grid;
+  place-items:center;
+
+  animation:
+    symbolFloat 2.1s ease-in-out infinite;
+
+}
+
+@keyframes symbolFloat{
+
+  50%{
+    transform:translateY(-5px);
+  }
+
+}
+
+.target-ring{
+
+  position:absolute;
+
+  inset:7px;
+
+  border-radius:50%;
+
+  border:
+    2px solid var(--red);
+
+  box-shadow:
+
+    0 0 24px
+    var(--red-glow),
+
+    inset 0 0 20px
+    rgba(217,54,54,.055);
+
+  animation:
+    ringPulse 1.8s ease-in-out infinite;
+
+}
+
+.target-ring::before{
+
+  content:"";
+
+  position:absolute;
+
+  inset:14px;
+
+  border-radius:50%;
+
+  border:
+    1px solid
+    rgba(225,80,80,.30);
+
+}
+
+.target-ring::after{
+
+  content:"";
+
+  position:absolute;
+
+  inset:-11px;
+
+  border-radius:50%;
+
+  border:
+    1px dashed
+    rgba(217,54,54,.20);
+
+  animation:
+    ringRotate 7s linear infinite;
+
+}
+
+@keyframes ringRotate{
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+@keyframes ringPulse{
+
+  50%{
+
+    transform:scale(1.035);
+
+    box-shadow:
+
+      0 0 32px
+      rgba(217,54,54,.21),
+
+      inset 0 0 25px
+      rgba(217,54,54,.075);
+
+  }
+
+}
+
+.target-h,
+.target-v{
+
+  position:absolute;
+
+  z-index:3;
+
+}
+
+.target-h{
+
+  width:92px;
+  height:2px;
+
+  background:
+
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--red),
+      transparent
+    );
+
+}
+
+.target-v{
+
+  width:2px;
+  height:92px;
+
+  background:
+
+    linear-gradient(
+      180deg,
+      transparent,
+      var(--red),
+      transparent
+    );
+
+}
+
+.target-dot{
+
+  width:13px;
+  height:13px;
+
+  position:relative;
+  z-index:5;
+
+  border-radius:50%;
+
+  background:#fff;
+
+  box-shadow:
+
+    0 0 0 5px
+    #050505,
+
+    0 0 17px
+    rgba(217,54,54,.55);
+
+}
+
+.splash-brand{
+
+  color:#cf7777;
+
+  font-family:Orbitron;
+  font-size:8px;
+  font-weight:800;
+
+  letter-spacing:2px;
+
+}
+
+.splash-title{
+
+  margin-top:8px;
+
+  font-family:Orbitron;
+
+  font-size:
+    clamp(
+      24px,
+      8vw,
+      33px
+    );
+
+  font-weight:900;
+
+  letter-spacing:.8px;
+
+}
+
+.splash-progress{
+
+  width:210px;
+  height:2px;
+
+  margin:
+    20px auto 0;
+
+  overflow:hidden;
+
+  background:
+    rgba(255,255,255,.05);
+
+}
+
+.splash-progress span{
+
+  display:block;
+
+  width:0%;
+  height:100%;
+
+  background:
+
+    linear-gradient(
+      90deg,
+      var(--red-dark),
+      var(--red-light)
+    );
+
+  box-shadow:
+    0 0 10px
+    var(--red-glow);
+
+  animation:
+    splashLoad 2.05s var(--ease) forwards;
+
+}
+
+@keyframes splashLoad{
+
+  0%{
+    width:0%;
+  }
+
+  45%{
+    width:48%;
+  }
+
+  75%{
+    width:80%;
+  }
+
+  100%{
+    width:100%;
+  }
+
+}
+
+
+/* =========================================================
+   CONTEÚDO
+========================================================= */
+
+.main{
+
+  padding:
+
+    calc(
+      env(safe-area-inset-top)
+      + 13px
+    )
+
+    13px
+
+    calc(
+      env(safe-area-inset-bottom)
+      + 94px
+    );
+
+  opacity:0;
+
+  transform:
+    translateY(10px);
+
+  pointer-events:none;
+
+  transition:
+    opacity .45s ease,
+    transform .45s var(--ease);
+
+}
+
+.main.show{
+
+  opacity:1;
+  transform:none;
+  pointer-events:auto;
+
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.topbar{
+
+  display:grid;
+
+  grid-template-columns:
+    auto 1fr auto;
+
+  align-items:center;
+
+  gap:10px;
+
+  padding:10px;
+
+  border-radius:20px;
+
+  background:
+
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.032),
+      rgba(255,255,255,.01)
+    );
+
+  border:
+    1px solid var(--line);
+
+  box-shadow:
+    var(--shadow);
+
+  backdrop-filter:
+    blur(16px);
+
+  -webkit-backdrop-filter:
+    blur(16px);
+
+}
+
+.logo{
+
+  width:44px;
+  height:44px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:14px;
+
+  background:
+    var(--red-soft);
+
+  border:
+    1px solid var(--red-line);
+
+  font-size:19px;
+
+}
+
+.brand{
+  min-width:0;
+}
+
+.brand strong{
+
+  display:block;
+
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+
+  font-family:Orbitron;
+
+  font-size:11px;
+  letter-spacing:.6px;
+
+}
+
+.brand small{
+
+  display:block;
+
+  margin-top:4px;
+
+  color:var(--muted);
+
+  font-size:9px;
+
+}
+
+.online{
+
+  min-height:38px;
+
+  display:flex;
+  align-items:center;
+
+  gap:6px;
+
+  padding:
+    0 9px;
+
+  border-radius:12px;
+
+  color:#d7ffe9;
+
+  background:
+    rgba(66,233,146,.04);
+
+  border:
+    1px solid
+    rgba(66,233,146,.10);
+
+  font-family:Orbitron;
+
+  font-size:6.5px;
+
+  font-weight:800;
+
+}
+
+.online-dot{
+
+  width:6px;
+  height:6px;
+
+  border-radius:50%;
+
+  background:
+    var(--green);
+
+  box-shadow:
+    0 0 9px
+    rgba(66,233,146,.48);
+
+}
+
+
+/* =========================================================
+   HERO MAIS CLEAN
+========================================================= */
+
+.hero{
+
+  margin-top:11px;
+
+  padding:
+    19px 17px 20px;
+
+  border-radius:25px;
+
+  position:relative;
+
+  overflow:hidden;
+
+  background:
+
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(160,30,30,.08),
+      transparent 37%
+    ),
+
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.029),
+      rgba(255,255,255,.008)
+    );
+
+  border:
+    1px solid var(--red-line);
+
+  box-shadow:
+    var(--shadow);
+
+}
+
+.hero::before{
+
+  content:"";
+
+  position:absolute;
+
+  left:0;
+  top:14%;
+  bottom:14%;
+
+  width:3px;
+
+  border-radius:
+    0 4px 4px 0;
+
+  background:
+
+    linear-gradient(
+      180deg,
+      #e87474,
+      var(--red),
+      var(--red-dark)
+    );
+
+  box-shadow:
+    0 0 13px
+    var(--red-glow);
+
+}
+
+.hero-tag{
+
+  color:#d98383;
+
+  font-family:Orbitron;
+
+  font-size:7px;
+  font-weight:800;
+
+  letter-spacing:1.5px;
+
+}
+
+.hero h1{
+
+  margin-top:9px;
+
+  font-family:Orbitron;
+
+  font-size:
+    clamp(
+      25px,
+      7vw,
+      37px
+    );
+
+  line-height:1.08;
+
+  font-weight:900;
+
+  letter-spacing:.5px;
+
+}
+
+.hero p{
+
+  max-width:94%;
+
+  margin-top:13px;
+
+  color:var(--muted);
+
+  font-size:12px;
+
+  line-height:1.55;
+
+}
+
+
+/* =========================================================
+   SCREEN
+========================================================= */
+
+.screen{
+
+  margin-top:13px;
+
+  animation:
+    screenEnter .36s var(--ease);
+
+}
+
+@keyframes screenEnter{
+
+  from{
+    opacity:0;
+    transform:translateY(9px);
+  }
+
+  to{
+    opacity:1;
+    transform:none;
+  }
+
+}
+
+.card{
+
+  padding:16px;
+
+  border-radius:23px;
+
+  overflow:hidden;
+
+  background:
+
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(160,30,30,.042),
+      transparent 31%
+    ),
+
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.027),
+      rgba(255,255,255,.008)
+    );
+
+  border:
+    1px solid var(--red-line);
+
+  box-shadow:
+    0 17px 42px
+    rgba(0,0,0,.30);
+
+}
+
+.card-head{
+
+  display:flex;
+
+  align-items:center;
+  justify-content:space-between;
+
+  gap:10px;
+
+  margin-bottom:14px;
+
+}
+
+.card-title{
+
+  font-size:17px;
+  font-weight:900;
+
+}
+
+.card-code{
+
+  color:#c87d7d;
+
+  font-family:Orbitron;
+
+  font-size:7px;
+
+  letter-spacing:.7px;
+
+}
+
+
+/* =========================================================
+   HEAD
+========================================================= */
+
+.head-options{
+
+  display:grid;
+
+  gap:9px;
+
+}
+
+.head-option{
+
+  min-height:66px;
+
+  padding:
+    10px 12px 10px 14px;
+
+  display:grid;
+
+  grid-template-columns:
+    1fr auto;
+
+  align-items:center;
+
+  gap:12px;
+
+  position:relative;
+
+  overflow:hidden;
+
+  border-radius:18px;
+
+  cursor:pointer;
+
+  background:
+
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.018),
+      rgba(255,255,255,.006)
+    );
+
+  border:
+    1px solid var(--line);
+
+  transition:
+
+    transform .20s var(--ease),
+    background .27s ease,
+    border-color .27s ease,
+    box-shadow .27s ease;
+
+}
+
+.head-option::before{
+
+  content:"";
+
+  position:absolute;
+
+  width:95px;
+  height:95px;
+
+  right:-60px;
+  top:50%;
+
+  transform:
+    translateY(-50%)
+    scale(.4);
+
+  border-radius:50%;
+
+  opacity:0;
+
+  pointer-events:none;
+
+  background:
+
+    radial-gradient(
+      circle,
+      rgba(217,54,54,.14),
+      transparent 68%
+    );
+
+  transition:
+    .32s var(--ease);
+
+}
+
+.head-option::after{
+
+  content:"";
+
+  position:absolute;
+
+  left:-70%;
+  top:0;
+
+  width:40%;
+  height:100%;
+
+  transform:
+    skewX(-18deg);
+
+  pointer-events:none;
+
+  background:
+
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(230,80,80,.08),
+      transparent
+    );
+
+}
+
+.head-option.active{
+
+  border-color:
+    rgba(217,54,54,.25);
+
+  background:
+
+    linear-gradient(
+      135deg,
+      rgba(217,54,54,.085),
+      rgba(255,255,255,.006)
+    );
+
+  box-shadow:
+
+    0 0 0 1px
+    rgba(217,54,54,.045),
+
+    0 0 19px
+    rgba(217,54,54,.06);
+
+}
+
+.head-option.active::before{
+
+  opacity:1;
+
+  transform:
+    translateY(-50%)
+    scale(1);
+
+}
+
+.head-option.flash{
+
+  animation:
+    optionPulse .42s var(--ease);
+
+}
+
+.head-option.flash::after{
+
+  animation:
+    optionSweep .55s ease;
+
+}
+
+@keyframes optionPulse{
+
+  45%{
+
+    transform:
+      scale(.982);
+
+    box-shadow:
+
+      0 0 0 2px
+      rgba(217,54,54,.13),
+
+      0 0 25px
+      rgba(217,54,54,.12);
+
+  }
+
+}
+
+@keyframes optionSweep{
+
+  from{
+    left:-70%;
+  }
+
+  to{
+    left:130%;
+  }
+
+}
+
+.option-name{
+
+  position:relative;
+
+  z-index:2;
+
+  font-size:13px;
+
+  font-weight:800;
+
+  transition:
+    transform .24s ease;
+
+}
+
+.head-option.active
+.option-name{
+
+  transform:
+    translateX(2px);
+
+}
+
+
+/* =========================================================
+   SWITCH
+========================================================= */
+
+.switch{
+
+  width:55px;
+  height:31px;
+
+  position:relative;
+  z-index:3;
+
+  border-radius:999px;
+
+  background:
+    #272428;
+
+  border:
+    1px solid
+    rgba(255,255,255,.07);
+
+  box-shadow:
+    inset 0 0 10px
+    rgba(0,0,0,.23);
+
+  transition:
+    .27s ease;
+
+}
+
+.switch::before{
+
+  content:"";
+
+  position:absolute;
+
+  width:23px;
+  height:23px;
+
+  left:3px;
+  top:3px;
+
+  border-radius:50%;
+
+  background:
+    #f8f8f8;
+
+  box-shadow:
+    0 4px 9px
+    rgba(0,0,0,.30);
+
+  transition:
+
+    transform .32s
+    cubic-bezier(.15,1.35,.3,1),
+
+    box-shadow .26s ease;
+
+}
+
+.head-option.active
+.switch{
+
+  background:
+
+    linear-gradient(
+      90deg,
+      var(--red-dark),
+      var(--red)
+    );
+
+  border-color:
+    rgba(217,54,54,.30);
+
+  box-shadow:
+
+    0 0 14px
+    rgba(217,54,54,.17),
+
+    inset 0 0 8px
+    rgba(80,0,0,.18);
+
+}
+
+.head-option.active
+.switch::before{
+
+  transform:
+    translateX(24px);
+
+  box-shadow:
+
+    0 0 10px
+    rgba(255,255,255,.17),
+
+    0 4px 9px
+    rgba(0,0,0,.30);
+
+}
+
+
+/* =========================================================
+   BOTÕES HEAD
+========================================================= */
+
+.head-actions{
+
+  margin-top:12px;
+
+  display:grid;
+
+  gap:8px;
+
+}
+
+.main-action{
+
+  width:100%;
+
+  min-height:53px;
+
+  border-radius:17px;
+
+  position:relative;
+
+  overflow:hidden;
+
+  color:#fff;
+
+  font-family:Orbitron;
+
+  font-size:9px;
+
+  font-weight:900;
+
+  letter-spacing:.8px;
+
+  background:
+
+    linear-gradient(
+      135deg,
+      #cf3939,
+      #721818
+    );
+
+  border:
+    1px solid
+    rgba(225,80,80,.20);
+
+  box-shadow:
+    0 11px 24px
+    rgba(120,20,20,.16);
+
+  transition:
+    transform .18s ease,
+    filter .18s ease;
+
+}
+
+.main-action:active{
+
+  transform:
+    scale(.982);
+
+}
+
+.main-action::after{
+
+  content:"";
+
+  position:absolute;
+
+  width:100px;
+
+  left:-140px;
+  top:-20px;
+  bottom:-20px;
+
+  transform:
+    skewX(-20deg);
+
+  background:
+
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,255,255,.13),
+      transparent
+    );
+
+}
+
+.main-action:hover::after{
+
+  animation:
+    buttonSweep .72s ease;
+
+}
+
+@keyframes buttonSweep{
+
+  to{
+    left:
+      calc(100% + 140px);
+  }
+
+}
+
+.disable-action{
+
+  width:100%;
+
+  min-height:47px;
+
+  border-radius:16px;
+
+  color:#a69fa2;
+
+  font-family:Orbitron;
+
+  font-size:8px;
+
+  font-weight:800;
+
+  letter-spacing:.7px;
+
+  background:
+    rgba(255,255,255,.016);
+
+  border:
+    1px solid
+    rgba(255,255,255,.055);
+
+  transition:
+    .18s ease;
+
+}
+
+.disable-action:active{
+
+  transform:
+    scale(.982);
+
+  color:#fff;
+
+  border-color:
+    rgba(217,54,54,.15);
+
+}
+
+
+/* =========================================================
+   HEAD INDICATOR
+========================================================= */
+
+.head-indicator{
+
+  margin-bottom:11px;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:7px;
+
+  color:#9d9699;
+
+  font-size:9px;
+
+  font-weight:700;
+
+}
+
+.head-indicator-dot{
+
+  width:6px;
+  height:6px;
+
+  border-radius:50%;
+
+  background:
+    #595458;
+
+}
+
+.head-indicator.active{
+
+  color:#aee8c8;
+
+}
+
+.head-indicator.active
+.head-indicator-dot{
+
+  background:
+    var(--green);
+
+  box-shadow:
+    0 0 8px
+    rgba(66,233,146,.45);
+
+}
+
+
+/* =========================================================
+   RESOLUÇÃO
+========================================================= */
+
+.resolution-panel{
+
+  padding:1px;
+
+}
+
+.res-title{
+
+  margin-bottom:7px;
+
+  color:#c57d7d;
+
+  font-family:Orbitron;
+
+  font-size:7px;
+
+  letter-spacing:.8px;
+
+}
+
+.device-select{
+
+  width:100%;
+
+  height:52px;
+
+  padding:
+    0 13px;
+
+  border-radius:15px;
+
+  color:#fff;
+
+  background:
+    #131113;
+
+  border:
+    1px solid var(--line);
+
+  font-weight:700;
+
+}
+
+.device-select:focus{
+
+  border-color:
+    rgba(217,54,54,.22);
+
+}
+
+.device-select option{
+
+  color:#fff;
+  background:#111;
+
+}
+
+
+/* recomendada */
+
+.recommended{
+
+  margin-top:10px;
+
+  padding:14px;
+
+  border-radius:18px;
+
+  background:
+
+    linear-gradient(
+      135deg,
+      rgba(217,54,54,.06),
+      rgba(255,255,255,.007)
+    );
+
+  border:
+    1px solid
+    var(--red-line);
+
+}
+
+.rec-top{
+
+  display:flex;
+
+  align-items:center;
+  justify-content:space-between;
+
+  gap:10px;
+
+}
+
+.rec-label{
+
+  color:var(--muted);
+
+  font-family:Orbitron;
+
+  font-size:6.5px;
+
+  letter-spacing:.7px;
+
+}
+
+.rec-status{
+
+  color:#aee8c8;
+
+  font-family:Orbitron;
+
+  font-size:6px;
+
+}
+
+.rec-device{
+
+  margin-top:8px;
+
+  font-size:11px;
+
+  font-weight:800;
+
+}
+
+.rec-value{
+
+  margin-top:5px;
+
+  font-family:Orbitron;
+
+  font-size:22px;
+
+  font-weight:900;
+
+}
+
+.rec-tags{
+
+  display:flex;
+
+  gap:6px;
+
+  margin-top:8px;
+
+}
+
+.rec-tag{
+
+  padding:
+    5px 7px;
+
+  border-radius:9px;
+
+  color:#c99797;
+
+  font-size:7.5px;
+
+  background:
+    rgba(217,54,54,.035);
+
+  border:
+    1px solid
+    rgba(217,54,54,.08);
+
+}
+
+
+/* manual */
+
+.manual-title{
+
+  margin-top:14px;
+  margin-bottom:7px;
+
+  color:var(--muted);
+
+  font-family:Orbitron;
+
+  font-size:6.5px;
+
+  letter-spacing:.7px;
+
+}
+
+.res-inputs{
+
+  display:grid;
+
+  grid-template-columns:
+    1fr auto 1fr;
+
+  gap:8px;
+
+  align-items:center;
+
+}
+
+.res-input{
+
+  width:100%;
+  min-width:0;
+
+  height:53px;
+
+  padding:
+    0 11px;
+
+  border-radius:15px;
+
+  color:#fff;
+
+  font-family:Orbitron;
+
+  font-size:15px;
+
+  background:
+    #131113;
+
+  border:
+    1px solid var(--line);
+
+}
+
+.res-input:focus{
+
+  border-color:
+    rgba(217,54,54,.24);
+
+  box-shadow:
+    0 0 0 2px
+    rgba(217,54,54,.035);
+
+}
+
+.res-x{
+
+  color:#b96969;
+
+  font-family:Orbitron;
+
+  font-weight:900;
+
+}
+
+
+/* infos */
+
+.res-info{
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(2,1fr);
+
+  gap:7px;
+
+  margin-top:8px;
+
+}
+
+.info-box{
+
+  padding:
+    9px;
+
+  border-radius:13px;
+
+  background:
+    rgba(255,255,255,.012);
+
+  border:
+    1px solid var(--line);
+
+}
+
+.info-box span{
+
+  display:block;
+
+  color:var(--muted);
+
+  font-size:7px;
+
+}
+
+.info-box strong{
+
+  display:block;
+
+  margin-top:4px;
+
+  font-family:Orbitron;
+
+  font-size:10px;
+
+}
+
+
+/* botões resolução */
+
+.res-actions{
+
+  display:grid;
+
+  grid-template-columns:
+    1.25fr .8fr;
+
+  gap:7px;
+
+  margin-top:10px;
+
+}
+
+.res-button{
+
+  min-height:47px;
+
+  border-radius:14px;
+
+  font-size:8px;
+
+  font-weight:800;
+
+  color:#ded9db;
+
+  background:
+    rgba(255,255,255,.015);
+
+  border:
+    1px solid var(--line);
+
+  transition:
+    .18s ease;
+
+}
+
+.res-button.primary{
+
+  color:#fff;
+
+  background:
+
+    linear-gradient(
+      135deg,
+      #bf3535,
+      #6d1919
+    );
+
+  border-color:
+    rgba(217,54,54,.18);
+
+}
+
+.res-button:active{
+
+  transform:
+    scale(.975);
+
+}
+
+
+/* =========================================================
+   MODAL DE INJEÇÃO
+========================================================= */
+
+.injection-overlay{
+
+  position:fixed;
+  inset:0;
+
+  z-index:6000;
+
+  display:flex;
+
+  align-items:center;
+  justify-content:center;
+
+  padding:23px;
+
+  opacity:0;
+  visibility:hidden;
+
+  background:
+    rgba(2,2,2,.72);
+
+  backdrop-filter:
+    blur(9px);
+
+  -webkit-backdrop-filter:
+    blur(9px);
+
+  transition:
+    opacity .28s ease,
+    visibility .28s ease;
+
+}
+
+.injection-overlay.show{
+
+  opacity:1;
+  visibility:visible;
+
+}
+
+.injection-modal{
+
+  width:100%;
+  max-width:350px;
+
+  padding:
+    24px 20px;
+
+  border-radius:25px;
+
+  text-align:center;
+
+  background:
+
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(160,30,30,.095),
+      transparent 42%
+    ),
+
+    #0d0b0c;
+
+  border:
+    1px solid
+    rgba(217,54,54,.18);
+
+  box-shadow:
+
+    0 25px 70px
+    rgba(0,0,0,.63),
+
+    0 0 35px
+    rgba(217,54,54,.06);
+
+  transform:
+    scale(.94)
+    translateY(10px);
+
+  transition:
+    transform .34s var(--ease);
+
+}
+
+.injection-overlay.show
+.injection-modal{
+
+  transform:none;
+
+}
+
+
+/* icon */
+
+.inject-symbol{
+
+  width:74px;
+  height:74px;
+
+  margin:
+    0 auto 15px;
+
+  position:relative;
+
+  display:grid;
+  place-items:center;
+
+}
+
+.inject-ring{
+
+  position:absolute;
+
+  inset:3px;
+
+  border-radius:50%;
+
+  border:
+    2px solid
+    rgba(217,54,54,.45);
+
+  border-top-color:
+    var(--red-light);
+
+  animation:
+    injectRotate 1.2s
+    linear infinite;
+
+}
+
+.inject-inner{
+
+  width:37px;
+  height:37px;
+
+  border-radius:50%;
+
+  display:grid;
+  place-items:center;
+
+  color:#fff;
+
+  font-size:18px;
+
+  background:
+    rgba(217,54,54,.07);
+
+  border:
+    1px solid
+    rgba(217,54,54,.15);
+
+}
+
+@keyframes injectRotate{
+
+  to{
+    transform:
+      rotate(360deg);
+  }
+
+}
+
+.inject-title{
+
+  font-family:Orbitron;
+
+  font-size:13px;
+
+  font-weight:900;
+
+  letter-spacing:.7px;
+
+}
+
+.inject-text{
+
+  min-height:18px;
+
+  margin-top:7px;
+
+  color:var(--muted);
+
+  font-size:10px;
+
+}
+
+.inject-percent{
+
+  margin-top:17px;
+
+  font-family:Orbitron;
+
+  font-size:28px;
+
+  font-weight:900;
+
+}
+
+.inject-progress{
+
+  width:100%;
+  height:7px;
+
+  margin-top:12px;
+
+  overflow:hidden;
+
+  border-radius:999px;
+
+  background:
+    rgba(255,255,255,.055);
+
+}
+
+.inject-progress span{
+
+  display:block;
+
+  width:0%;
+  height:100%;
+
+  border-radius:inherit;
+
+  background:
+
+    linear-gradient(
+      90deg,
+      var(--red-dark),
+      var(--red-light)
+    );
+
+  box-shadow:
+    0 0 14px
+    var(--red-glow);
+
+  transition:
+    width .3s var(--ease);
+
+}
+
+
+/* =========================================================
+   SUCESSO VERDE
+========================================================= */
+
+.injection-modal.success{
+
+  border-color:
+    rgba(66,233,146,.18);
+
+  background:
+
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(66,233,146,.09),
+      transparent 42%
+    ),
+
+    #09100c;
+
+}
+
+.injection-modal.success
+.inject-ring{
+
+  animation:none;
+
+  border-color:
+    rgba(66,233,146,.45);
+
+}
+
+.injection-modal.success
+.inject-inner{
+
+  color:var(--green);
+
+  background:
+    var(--green-soft);
+
+  border-color:
+    rgba(66,233,146,.17);
+
+  box-shadow:
+    0 0 17px
+    rgba(66,233,146,.10);
+
+}
+
+.injection-modal.success
+.inject-progress span{
+
+  background:
+    var(--green);
+
+  box-shadow:
+    0 0 13px
+    rgba(66,233,146,.32);
+
+}
+
+.success-lines{
+
+  display:none;
+
+  gap:5px;
+
+  margin-top:12px;
+
+  color:#b9d8c7;
+
+  font-size:9px;
+
+}
+
+.injection-modal.success
+.success-lines{
+
+  display:grid;
+
+  animation:
+    successLines .35s ease;
+
+}
+
+@keyframes successLines{
+
+  from{
+    opacity:0;
+    transform:translateY(5px);
+  }
+
+  to{
+    opacity:1;
+    transform:none;
+  }
+
+}
+
+
+/* =========================================================
+   NOTIFICAÇÃO RESOLUÇÃO
+========================================================= */
+
+.resolution-toast{
+
+  position:fixed;
+
+  z-index:5500;
+
+  left:50%;
+
+  top:
+    calc(
+      env(safe-area-inset-top)
+      + 17px
+    );
+
+  width:
+    min(
+      360px,
+      calc(100% - 26px)
+    );
+
+  padding:13px;
+
+  transform:
+
+    translateX(-50%)
+    translateY(-18px);
+
+  opacity:0;
+
+  pointer-events:none;
+
+  border-radius:16px;
+
+  background:
+
+    linear-gradient(
+      135deg,
+      rgba(120,30,30,.22),
+      rgba(12,10,11,.98)
+    );
+
+  border:
+    1px solid
+    rgba(217,54,54,.18);
+
+  box-shadow:
+    0 17px 40px
+    rgba(0,0,0,.40);
+
+  transition:
+    .30s var(--ease);
+
+}
+
+.resolution-toast.show{
+
+  opacity:1;
+
+  transform:
+
+    translateX(-50%)
+    translateY(0);
+
+}
+
+.res-toast-top{
+
+  display:flex;
+
+  align-items:center;
+  justify-content:space-between;
+
+  gap:8px;
+
+}
+
+.res-toast-title{
+
+  font-family:Orbitron;
+
+  font-size:8px;
+
+  font-weight:900;
+
+}
+
+.res-toast-status{
+
+  color:#d58a8a;
+
+  font-family:Orbitron;
+
+  font-size:6px;
+
+}
+
+.res-toast-value{
+
+  margin-top:7px;
+
+  font-family:Orbitron;
+
+  font-size:15px;
+
+  font-weight:900;
+
+}
+
+.res-toast-info{
+
+  margin-top:5px;
+
+  color:var(--muted);
+
+  font-size:8.5px;
+
+}
+
+
+/* =========================================================
+   MENU INFERIOR SEGMENTADO
+========================================================= */
+
+.bottom-tabs{
+
+  position:fixed;
+
+  left:50%;
+
+  bottom:
+    calc(
+      env(safe-area-inset-bottom)
+      + 12px
+    );
+
+  z-index:4000;
+
+  transform:
+    translateX(-50%);
+
+  width:
+    min(
+      520px,
+      calc(100% - 26px)
+    );
+
+  padding:5px;
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(2,1fr);
+
+  gap:4px;
+
+  border-radius:19px;
+
+  background:
+    rgba(15,12,13,.94);
+
+  border:
+    1px solid
+    rgba(255,255,255,.055);
+
+  box-shadow:
+
+    0 15px 37px
+    rgba(0,0,0,.53),
+
+    0 0 18px
+    rgba(150,25,25,.025);
+
+  backdrop-filter:
+    blur(20px);
+
+  -webkit-backdrop-filter:
+    blur(20px);
+
+}
+
+.tab-button{
+
+  min-height:48px;
+
+  border-radius:14px;
+
+  position:relative;
+
+  color:#686367;
+
+  font-family:Orbitron;
+
+  font-size:8px;
+
+  font-weight:800;
+
+  letter-spacing:.7px;
+
+  background:
+    transparent;
+
+  overflow:hidden;
+
+  transition:
+    color .22s ease,
+    background .25s ease,
+    transform .17s ease;
+
+}
+
+.tab-button:active{
+
+  transform:
+    scale(.97);
+
+}
+
+.tab-button.active{
+
+  color:#fff;
+
+  background:
+
+    linear-gradient(
+      90deg,
+      rgba(153,38,38,.22),
+      rgba(217,54,54,.08)
+    );
+
+  box-shadow:
+    inset 0 0 18px
+    rgba(217,54,54,.03);
+
+}
+
+.tab-button.active::before{
+
+  content:"";
+
+  position:absolute;
+
+  left:20%;
+  right:20%;
+  bottom:0;
+
+  height:2px;
+
+  border-radius:
+    2px 2px 0 0;
+
+  background:
+    var(--red);
+
+  box-shadow:
+    0 0 9px
+    var(--red-glow);
+
+}
+
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media(max-width:390px){
+
+  .hero{
+    padding:17px 15px;
+  }
+
+  .card{
+    padding:14px;
+  }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+<!-- ======================================================
+     ENTRADA
+====================================================== -->
+
+<section
+  class="splash"
+  id="splash"
+>
+
+  <div class="splash-content">
+
+    <div class="splash-symbol">
+
+      <div class="target-ring"></div>
+
+      <div class="target-h"></div>
+
+      <div class="target-v"></div>
+
+      <div class="target-dot"></div>
+
+    </div>
+
+    <div class="splash-brand">
+      SANTX SENSI
+    </div>
+
+    <div class="splash-title">
+      HEADTRICKING
+    </div>
+
+    <div class="splash-progress">
+      <span></span>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ======================================================
+     MAIN
+====================================================== -->
+
+<main
+  class="main"
+  id="main"
+>
+
+<header class="topbar">
+
+  <div class="logo">
+    🎯
+  </div>
+
+  <div class="brand">
+
+    <strong>
+      SANTX SENSI • HEADTRICKING
+    </strong>
+
+    <small>
+      Red Edition
+    </small>
+
+  </div>
+
+  <div class="online">
+
+    <span class="online-dot"></span>
+
+    ONLINE
+
+  </div>
+
+</header>
+
+
+<section class="hero">
+
+  <div class="hero-tag">
+    SANTX SENSI • RED SYSTEM
+  </div>
+
+  <h1>
+    PAINEL<br>
+    HEADTRICKING
+  </h1>
+
+  <p>
+    Configure o módulo HEAD e utilize perfis de resolução em uma interface direta e organizada.
+  </p>
+
+</section>
+
+
+<section
+  id="screenContainer"
+></section>
+
+</main>
+
+
+<!-- ======================================================
+     MENU NOVO
+====================================================== -->
+
+<nav class="bottom-tabs">
+
+  <button
+    class="tab-button active"
+    data-screen="head"
+  >
+    HEAD
+  </button>
+
+  <button
+    class="tab-button"
+    data-screen="resolution"
+  >
+    RESOLUÇÃO
+  </button>
+
+</nav>
+
+</div>
+
+
+<!-- ======================================================
+     OVERLAY HEAD
+====================================================== -->
+
+<div
+  class="injection-overlay"
+  id="injectionOverlay"
+>
+
+  <div
+    class="injection-modal"
+    id="injectionModal"
+  >
+
+    <div class="inject-symbol">
+
+      <div class="inject-ring"></div>
+
+      <div class="inject-inner">
+        🎯
+      </div>
+
+    </div>
+
+    <div class="inject-title">
+      HEADTRICKING
+    </div>
+
+    <div
+      class="inject-text"
+      id="injectText"
+    >
+      Preparando módulos...
+    </div>
+
+    <div
+      class="inject-percent"
+      id="injectPercent"
+    >
+      0%
+    </div>
+
+    <div class="inject-progress">
+
+      <span
+        id="injectBar"
+      ></span>
+
+    </div>
+
+    <div class="success-lines">
+
+      <div id="successModules">
+        ✓ Módulos confirmados
+      </div>
+
+      <div>
+        ✓ Perfil sincronizado
+      </div>
+
+      <div>
+        ✓ HEADTRICKING ativado
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ======================================================
+     RESOLUTION NOTIFICATION
+====================================================== -->
+
+<div
+  class="resolution-toast"
+  id="resolutionToast"
+>
+
+  <div class="res-toast-top">
+
+    <div class="res-toast-title">
+      RESOLUTION PROFILE
+    </div>
+
+    <div class="res-toast-status">
+      SALVO
+    </div>
+
+  </div>
+
+  <div
+    class="res-toast-value"
+    id="resolutionToastValue"
+  >
+    2200 × 2000
+  </div>
+
+  <div
+    class="res-toast-info"
+    id="resolutionToastInfo"
+  >
+    iPhone 14 Pro
+  </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   ESTADO
+========================================================= */
+
+const state = {
+
+  screen:
+    "head",
+
+  head:[
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+
+  headActive:
+    false,
+
+  selectedDevice:
+    "iphone14pro",
+
+  resolution:{
+    width:2200,
+    height:2000,
+    device:"iPhone 14 Pro"
+  }
+
+};
+
+
+/* =========================================================
+   OPÇÕES HEAD
+========================================================= */
+
+const HEAD_OPTIONS = [
+
+  "Headtrack",
+
+  "Anti Pinar",
+
+  "Calibrar Sensibilidade",
+
+  "Estabilizar Mira",
+
+  "Melhorar Desempenho",
+
+  "Otimizar Sensibilidade"
+
+];
+
+
+/* =========================================================
+   IPHONES
+========================================================= */
+
+const IPHONE_PROFILES = {
+
+  iphone11:{
+    name:"iPhone 11",
+    res:[1800,1700]
+  },
+
+  iphone12:{
+    name:"iPhone 12",
+    res:[1920,1860]
+  },
+
+  iphone12pro:{
+    name:"iPhone 12 Pro",
+    res:[1980,1880]
+  },
+
+  iphone12promax:{
+    name:"iPhone 12 Pro Max",
+    res:[2020,1900]
+  },
+
+  iphone13:{
+    name:"iPhone 13",
+    res:[2000,1900]
+  },
+
+  iphone13pro:{
+    name:"iPhone 13 Pro",
+    res:[2050,1920]
+  },
+
+  iphone13promax:{
+    name:"iPhone 13 Pro Max",
+    res:[2100,1950]
+  },
+
+  iphone14:{
+    name:"iPhone 14",
+    res:[2050,1900]
+  },
+
+  iphone14pro:{
+    name:"iPhone 14 Pro",
+    res:[2200,2000]
+  },
+
+  iphone14promax:{
+    name:"iPhone 14 Pro Max",
+    res:[2250,2050]
+  },
+
+  iphone15:{
+    name:"iPhone 15",
+    res:[2120,1940]
+  },
+
+  iphone15pro:{
+    name:"iPhone 15 Pro",
+    res:[2220,2020]
+  },
+
+  iphone15promax:{
+    name:"iPhone 15 Pro Max",
+    res:[2280,2070]
+  },
+
+  iphone16:{
+    name:"iPhone 16",
+    res:[2180,1980]
+  },
+
+  iphone16pro:{
+    name:"iPhone 16 Pro",
+    res:[2280,2050]
+  },
+
+  iphone16promax:{
+    name:"iPhone 16 Pro Max",
+    res:[2340,2110]
+  }
+
+};
+
+
+/* =========================================================
+   ELEMENTOS
+========================================================= */
+
+const splash =
+  document.getElementById(
+    "splash"
+  );
+
+const main =
+  document.getElementById(
+    "main"
+  );
+
+const screenContainer =
+  document.getElementById(
+    "screenContainer"
+  );
+
+const tabButtons =
+  document.querySelectorAll(
+    ".tab-button"
+  );
+
+const injectionOverlay =
+  document.getElementById(
+    "injectionOverlay"
+  );
+
+const injectionModal =
+  document.getElementById(
+    "injectionModal"
+  );
+
+const injectText =
+  document.getElementById(
+    "injectText"
+  );
+
+const injectPercent =
+  document.getElementById(
+    "injectPercent"
+  );
+
+const injectBar =
+  document.getElementById(
+    "injectBar"
+  );
+
+const successModules =
+  document.getElementById(
+    "successModules"
+  );
+
+const resolutionToast =
+  document.getElementById(
+    "resolutionToast"
+  );
+
+
+/* =========================================================
+   STORAGE
+========================================================= */
+
+function loadData(){
+
+  try{
+
+    const savedHead =
+      JSON.parse(
+        localStorage.getItem(
+          "headtricking_options"
+        ) || "null"
+      );
+
+
+    if(
+      Array.isArray(savedHead)
+      &&
+      savedHead.length === 6
+    ){
+
+      state.head =
+        savedHead;
+
+    }
+
+
+    const active =
+      localStorage.getItem(
+        "headtricking_active"
+      );
+
+
+    if(
+      active === "true"
+    ){
+
+      state.headActive =
+        true;
+
+    }
+
+
+    const savedDevice =
+      localStorage.getItem(
+        "headtricking_device"
+      );
+
+
+    if(
+      savedDevice
+      &&
+      IPHONE_PROFILES[
+        savedDevice
+      ]
+    ){
+
+      state.selectedDevice =
+        savedDevice;
+
+    }
+
+
+    const savedRes =
+      JSON.parse(
+        localStorage.getItem(
+          "headtricking_resolution"
+        ) || "null"
+      );
+
+
+    if(
+      savedRes
+      &&
+      savedRes.width
+      &&
+      savedRes.height
+    ){
+
+      state.resolution =
+        savedRes;
+
+    }
+
+  }catch(error){
+
+    console.log(
+      "Storage indisponível."
+    );
+
+  }
+
+}
+
+
+function saveData(){
+
+  try{
+
+    localStorage.setItem(
+      "headtricking_options",
+      JSON.stringify(
+        state.head
+      )
+    );
+
+
+    localStorage.setItem(
+      "headtricking_active",
+      state.headActive
+    );
+
+
+    localStorage.setItem(
+      "headtricking_device",
+      state.selectedDevice
+    );
+
+
+    localStorage.setItem(
+      "headtricking_resolution",
+      JSON.stringify(
+        state.resolution
+      )
+    );
+
+  }catch(error){
+
+    console.log(
+      "Não foi possível salvar."
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   INÍCIO
+========================================================= */
+
+let started =
+  false;
+
+
+function startApp(){
+
+  if(started){
+    return;
+  }
+
+
+  started =
+    true;
+
+
+  loadData();
+
+  render();
+
+
+  setTimeout(
+    ()=>{
+
+      splash.classList.add(
+        "hide"
+      );
+
+
+      main.classList.add(
+        "show"
+      );
+
+
+      setTimeout(
+        ()=>{
+
+          splash.style.display =
+            "none";
+
+        },
+        720
+      );
+
+    },
+    2200
+  );
+
+}
+
+
+document.addEventListener(
+  "DOMContentLoaded",
+  startApp,
+  {once:true}
+);
+
+
+setTimeout(
+  startApp,
+  2800
+);
+
+
+/* =========================================================
+   MENU
+========================================================= */
+
+tabButtons.forEach(
+  button=>{
+
+    button.addEventListener(
+      "click",
+      ()=>{
+
+        state.screen =
+          button.dataset.screen;
+
+
+        tabButtons.forEach(
+          tab=>{
+
+            tab.classList.toggle(
+              "active",
+              tab === button
+            );
+
+          }
+        );
+
+
+        render();
+
+
+        if(
+          navigator.vibrate
+        ){
+
+          navigator.vibrate(6);
+
+        }
+
+      }
+    );
+
+  }
+);
+
+
+/* =========================================================
+   RENDER
+========================================================= */
+
+function render(){
+
+  if(
+    state.screen ===
+    "head"
+  ){
+
+    renderHead();
+
+  }
+
+
+  if(
+    state.screen ===
+    "resolution"
+  ){
+
+    renderResolution();
+
+  }
+
+}
+
+
+/* =========================================================
+   HEAD
+========================================================= */
+
+function renderHead(){
+
+  const activeCount =
+    state.head.filter(
+      Boolean
+    ).length;
+
+
+  screenContainer.innerHTML = `
+
+    <section class="screen">
+
+      <div class="card">
+
+        <div class="card-head">
+
+          <div class="card-title">
+            🎯 Módulo HEAD
+          </div>
+
+          <div class="card-code">
+            ${activeCount}/6
+          </div>
+
+        </div>
+
+
+        <div
+          class="
+            head-indicator
+            ${
+              state.headActive
+                ? "active"
+                : ""
+            }
+          "
+        >
+
+          <span class="head-indicator-dot"></span>
+
+          ${
+            state.headActive
+              ? "HEADTRICKING ATIVO"
+              : "AGUARDANDO CONFIGURAÇÃO"
+          }
+
+        </div>
+
+
+        <div class="head-options">
+
+          ${HEAD_OPTIONS
+            .map(
+              (
+                name,
+                index
+              )=>`
+
+              <div
+                class="
+                  head-option
+                  ${
+                    state.head[index]
+                      ? "active"
+                      : ""
+                  }
+                "
+                data-head="${index}"
+              >
+
+                <div class="option-name">
+                  ${name}
+                </div>
+
+                <div class="switch"></div>
+
+              </div>
+
+              `
+            )
+            .join("")}
+
+        </div>
+
+
+        <div class="head-actions">
+
+          <button
+            class="main-action"
+            id="injectButton"
+          >
+            INJETAR HEADTRICKING
+          </button>
+
+
+          <button
+            class="disable-action"
+            id="disableAll"
+          >
+            DESATIVAR TODAS
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  `;
+
+
+  document
+    .querySelectorAll(
+      "[data-head]"
+    )
+    .forEach(
+      option=>{
+
+        option.addEventListener(
+          "click",
+          ()=>{
+
+            const index =
+              Number(
+                option.dataset.head
+              );
+
+
+            const active =
+              !state.head[index];
+
+
+            state.head[index] =
+              active;
+
+
+            state.headActive =
+              false;
+
+
+            option.classList.toggle(
+              "active",
+              active
+            );
+
+
+            option.classList.remove(
+              "flash"
+            );
+
+
+            void option.offsetWidth;
+
+
+            option.classList.add(
+              "flash"
+            );
+
+
+            setTimeout(
+              ()=>{
+
+                option.classList.remove(
+                  "flash"
+                );
+
+              },
+              600
+            );
+
+
+            updateHeadCounter();
+
+
+            saveData();
+
+
+            if(
+              navigator.vibrate
+            ){
+
+              navigator.vibrate(
+                active
+                  ? [7,14,7]
+                  : 6
+              );
+
+            }
+
+          }
+        );
+
+      }
+    );
+
+
+  document
+    .getElementById(
+      "injectButton"
+    )
+    .addEventListener(
+      "click",
+      injectHead
+    );
+
+
+  document
+    .getElementById(
+      "disableAll"
+    )
+    .addEventListener(
+      "click",
+      disableAllHead
+    );
+
+}
+
+
+/* =========================================================
+   UPDATE COUNTER
+========================================================= */
+
+function updateHeadCounter(){
+
+  const count =
+    state.head.filter(
+      Boolean
+    ).length;
+
+
+  const code =
+    screenContainer.querySelector(
+      ".card-code"
+    );
+
+
+  if(code){
+
+    code.textContent =
+      `${count}/6`;
+
+  }
+
+
+  const indicator =
+    screenContainer.querySelector(
+      ".head-indicator"
+    );
+
+
+  if(indicator){
+
+    indicator.classList.remove(
+      "active"
+    );
+
+
+    indicator.innerHTML = `
+
+      <span class="head-indicator-dot"></span>
+
+      AGUARDANDO CONFIGURAÇÃO
+
+    `;
+
+  }
+
+}
+
+
+/* =========================================================
+   DESATIVAR TODAS
+========================================================= */
+
+function disableAllHead(){
+
+  state.head =
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ];
+
+
+  state.headActive =
+    false;
+
+
+  saveData();
+
+
+  document
+    .querySelectorAll(
+      ".head-option"
+    )
+    .forEach(
+      (
+        option,
+        index
+      )=>{
+
+        setTimeout(
+          ()=>{
+
+            option.classList.remove(
+              "active"
+            );
+
+
+            option.classList.add(
+              "flash"
+            );
+
+
+            setTimeout(
+              ()=>{
+
+                option.classList.remove(
+                  "flash"
+                );
+
+              },
+              430
+            );
+
+          },
+          index * 55
+        );
+
+      }
+    );
+
+
+  setTimeout(
+    ()=>{
+
+      renderHead();
+
+    },
+    420
+  );
+
+
+  if(
+    navigator.vibrate
+  ){
+
+    navigator.vibrate(
+      [8,24,8]
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   INJETAR
+========================================================= */
+
+function injectHead(){
+
+  const selected =
+    state.head.filter(
+      Boolean
+    ).length;
+
+
+  if(
+    selected === 0
+  ){
+
+    quickHeadWarning();
+
+    return;
+
+  }
+
+
+  injectionModal.classList.remove(
+    "success"
+  );
+
+
+  injectionOverlay.classList.add(
+    "show"
+  );
+
+
+  injectBar.style.width =
+    "0%";
+
+
+  injectPercent.textContent =
+    "0%";
+
+
+  injectText.textContent =
+    "Preparando módulos...";
+
+
+  const stages = [
+
+    {
+      percent:14,
+      text:"Lendo configuração..."
+    },
+
+    {
+      percent:31,
+      text:"Sincronizando módulos..."
+    },
+
+    {
+      percent:49,
+      text:"Calibrando perfil..."
+    },
+
+    {
+      percent:68,
+      text:"Aplicando parâmetros..."
+    },
+
+    {
+      percent:84,
+      text:"Validando sessão..."
+    },
+
+    {
+      percent:100,
+      text:"Finalizando..."
+    }
+
+  ];
+
+
+  stages.forEach(
+    (
+      stage,
+      index
+    )=>{
+
+      setTimeout(
+        ()=>{
+
+          injectBar.style.width =
+            stage.percent + "%";
+
+
+          injectPercent.textContent =
+            stage.percent + "%";
+
+
+          injectText.textContent =
+            stage.text;
+
+
+          if(
+            stage.percent ===
+            100
+          ){
+
+            setTimeout(
+              ()=>{
+
+                finishInjection(
+                  selected
+                );
+
+              },
+              260
+            );
+
+          }
+
+        },
+
+        540 *
+        (
+          index + 1
+        )
+
+      );
+
+    }
+  );
+
+}
+
+
+/* =========================================================
+   FINALIZAÇÃO
+========================================================= */
+
+function finishInjection(
+  selected
+){
+
+  state.headActive =
+    true;
+
+
+  saveData();
+
+
+  injectionModal.classList.add(
+    "success"
+  );
+
+
+  injectBar.style.width =
+    "100%";
+
+
+  injectPercent.textContent =
+    "100%";
+
+
+  injectText.textContent =
+    "HEADTRICKING ATIVADO";
+
+
+  document
+    .querySelector(
+      ".inject-inner"
+    )
+    .textContent =
+      "✓";
+
+
+  successModules.textContent =
+    `✓ ${selected}/6 módulos confirmados`;
+
+
+  if(
+    navigator.vibrate
+  ){
+
+    navigator.vibrate(
+      [14,35,14]
+    );
+
+  }
+
+
+  setTimeout(
+    ()=>{
+
+      injectionOverlay.classList.remove(
+        "show"
+      );
+
+
+      setTimeout(
+        ()=>{
+
+          document
+            .querySelector(
+              ".inject-inner"
+            )
+            .textContent =
+              "🎯";
+
+
+          renderHead();
+
+        },
+        320
+      );
+
+    },
+    1250
+  );
+
+}
+
+
+/* =========================================================
+   AVISO HEAD
+========================================================= */
+
+function quickHeadWarning(){
+
+  injectionModal.classList.remove(
+    "success"
+  );
+
+
+  injectionOverlay.classList.add(
+    "show"
+  );
+
+
+  injectBar.style.width =
+    "0%";
+
+
+  injectPercent.textContent =
+    "0%";
+
+
+  injectText.textContent =
+    "Selecione pelo menos uma função";
+
+
+  setTimeout(
+    ()=>{
+
+      injectionOverlay.classList.remove(
+        "show"
+      );
+
+    },
+    1200
+  );
+
+}
+
+
+/* =========================================================
+   RESOLUTION
+========================================================= */
+
+function renderResolution(){
+
+  const profile =
+    IPHONE_PROFILES[
+      state.selectedDevice
+    ];
+
+
+  const recommended =
+    profile.res;
+
+
+  screenContainer.innerHTML = `
+
+    <section class="screen">
+
+      <div class="card">
+
+        <div class="card-head">
+
+          <div class="card-title">
+            📱 Resolução
+          </div>
+
+          <div class="card-code">
+            PROFILE
+          </div>
+
+        </div>
+
+
+        <div class="resolution-panel">
+
+          <div class="res-title">
+            MODELO DO IPHONE
+          </div>
+
+
+          <select
+            id="deviceSelect"
+            class="device-select"
+          >
+
+            ${Object.entries(
+              IPHONE_PROFILES
+            )
+            .map(
+              (
+                [
+                  key,
+                  phone
+                ]
+              )=>`
+
+              <option
+                value="${key}"
+                ${
+                  key ===
+                  state.selectedDevice
+                    ? "selected"
+                    : ""
+                }
+              >
+
+                ${phone.name}
+
+              </option>
+
+              `
+            )
+            .join("")}
+
+          </select>
+
+
+          <div class="recommended">
+
+            <div class="rec-top">
+
+              <div class="rec-label">
+                RESOLUÇÃO RECOMENDADA
+              </div>
+
+              <div class="rec-status">
+                READY
+              </div>
+
+            </div>
+
+
+            <div class="rec-device">
+              ${profile.name}
+            </div>
+
+
+            <div class="rec-value">
+              ${recommended[0]} × ${recommended[1]}
+            </div>
+
+
+            <div class="rec-tags">
+
+              <div class="rec-tag">
+
+                Ratio ${ratioDecimal(
+                  recommended[0],
+                  recommended[1]
+                )}
+
+              </div>
+
+              <div class="rec-tag">
+                Perfil recomendado
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="manual-title">
+            PERSONALIZAR
+          </div>
+
+
+          <div class="res-inputs">
+
+            <input
+              id="resWidth"
+              class="res-input"
+              type="number"
+              value="${state.resolution.width}"
+            >
+
+
+            <div class="res-x">
+              ×
+            </div>
+
+
+            <input
+              id="resHeight"
+              class="res-input"
+              type="number"
+              value="${state.resolution.height}"
+            >
+
+          </div>
+
+
+          <div class="res-info">
+
+            <div class="info-box">
+
+              <span>
+                ASPECT
+              </span>
+
+              <strong id="aspectValue">
+
+                ${calculateAspect(
+                  state.resolution.width,
+                  state.resolution.height
+                )}
+
+              </strong>
+
+            </div>
+
+
+            <div class="info-box">
+
+              <span>
+                RATIO
+              </span>
+
+              <strong id="ratioValue">
+
+                ${ratioDecimal(
+                  state.resolution.width,
+                  state.resolution.height
+                )}
+
+              </strong>
+
+            </div>
+
+          </div>
+
+
+          <div class="res-actions">
+
+            <button
+              id="recommendedButton"
+              class="res-button primary"
+            >
+              USAR RECOMENDADA
+            </button>
+
+
+            <button
+              id="saveResolutionButton"
+              class="res-button"
+            >
+              SALVAR
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  `;
+
+
+  bindResolutionEvents();
+
+}
+
+
+/* =========================================================
+   RES EVENTS
+========================================================= */
+
+function bindResolutionEvents(){
+
+  const select =
+    document.getElementById(
+      "deviceSelect"
+    );
+
+
+  const width =
+    document.getElementById(
+      "resWidth"
+    );
+
+
+  const height =
+    document.getElementById(
+      "resHeight"
+    );
+
+
+  select.addEventListener(
+    "change",
+    event=>{
+
+      state.selectedDevice =
+        event.target.value;
+
+
+      const profile =
+        IPHONE_PROFILES[
+          state.selectedDevice
+        ];
+
+
+      state.resolution = {
+
+        width:
+          profile.res[0],
+
+        height:
+          profile.res[1],
+
+        device:
+          profile.name
+
+      };
+
+
+      saveData();
+
+
+      renderResolution();
+
+    }
+  );
+
+
+  width.addEventListener(
+    "input",
+    updateResolutionNumbers
+  );
+
+
+  height.addEventListener(
+    "input",
+    updateResolutionNumbers
+  );
+
+
+  document
+    .getElementById(
+      "recommendedButton"
+    )
+    .addEventListener(
+      "click",
+      applyRecommended
+    );
+
+
+  document
+    .getElementById(
+      "saveResolutionButton"
+    )
+    .addEventListener(
+      "click",
+      saveResolution
+    );
+
+}
+
+
+/* =========================================================
+   UPDATE RESOLUTION
+========================================================= */
+
+function updateResolutionNumbers(){
+
+  const width =
+    Number(
+      document.getElementById(
+        "resWidth"
+      ).value
+    );
+
+
+  const height =
+    Number(
+      document.getElementById(
+        "resHeight"
+      ).value
+    );
+
+
+  const aspect =
+    document.getElementById(
+      "aspectValue"
+    );
+
+
+  const ratio =
+    document.getElementById(
+      "ratioValue"
+    );
+
+
+  if(
+    width > 0
+    &&
+    height > 0
+  ){
+
+    aspect.textContent =
+      calculateAspect(
+        width,
+        height
+      );
+
+
+    ratio.textContent =
+      ratioDecimal(
+        width,
+        height
+      );
+
+  }
+
+}
+
+
+/* =========================================================
+   RECOMMENDED
+========================================================= */
+
+function applyRecommended(){
+
+  const profile =
+    IPHONE_PROFILES[
+      state.selectedDevice
+    ];
+
+
+  state.resolution = {
+
+    width:
+      profile.res[0],
+
+    height:
+      profile.res[1],
+
+    device:
+      profile.name
+
+  };
+
+
+  saveData();
+
+
+  renderResolution();
+
+
+  setTimeout(
+    ()=>{
+
+      showResolutionToast(
+        state.resolution
+      );
+
+    },
+    80
+  );
+
+}
+
+
+/* =========================================================
+   SAVE RESOLUTION
+========================================================= */
+
+function saveResolution(){
+
+  const width =
+    Number(
+      document.getElementById(
+        "resWidth"
+      ).value
+    );
+
+
+  const height =
+    Number(
+      document.getElementById(
+        "resHeight"
+      ).value
+    );
+
+
+  if(
+    width < 100
+    ||
+    height < 100
+  ){
+
+    return;
+
+  }
+
+
+  const profile =
+    IPHONE_PROFILES[
+      state.selectedDevice
+    ];
+
+
+  state.resolution = {
+
+    width,
+    height,
+
+    device:
+      profile.name
+
+  };
+
+
+  saveData();
+
+
+  showResolutionToast(
+    state.resolution
+  );
+
+
+  if(
+    navigator.vibrate
+  ){
+
+    navigator.vibrate(
+      [7,17,7]
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   RESOLUTION TOAST
+========================================================= */
+
+function showResolutionToast(
+  resolution
+){
+
+  document
+    .getElementById(
+      "resolutionToastValue"
+    )
+    .textContent =
+      `${resolution.width} × ${resolution.height}`;
+
+
+  document
+    .getElementById(
+      "resolutionToastInfo"
+    )
+    .textContent =
+      `${resolution.device} • Ratio ${ratioDecimal(
+        resolution.width,
+        resolution.height
+      )}`;
+
+
+  resolutionToast.classList.add(
+    "show"
+  );
+
+
+  clearTimeout(
+    showResolutionToast.timer
+  );
+
+
+  showResolutionToast.timer =
+    setTimeout(
+      ()=>{
+
+        resolutionToast.classList.remove(
+          "show"
+        );
+
+      },
+      2200
+    );
+
+}
+
+
+/* =========================================================
+   RATIO
+========================================================= */
+
+function gcd(
+  a,
+  b
+){
+
+  return b === 0
+    ? a
+    : gcd(
+        b,
+        a % b
+      );
+
+}
+
+
+function calculateAspect(
+  width,
+  height
+){
+
+  width =
+    Math.round(width);
+
+
+  height =
+    Math.round(height);
+
+
+  if(
+    !width
+    ||
+    !height
+  ){
+
+    return "—";
+
+  }
+
+
+  const divisor =
+    gcd(
+      width,
+      height
+    );
+
+
+  const x =
+    width /
+    divisor;
+
+
+  const y =
+    height /
+    divisor;
+
+
+  if(
+    x > 30
+    ||
+    y > 30
+  ){
+
+    return (
+      width /
+      height
+    ).toFixed(3);
+
+  }
+
+
+  return `${x} × ${y}`;
+
+}
+
+
+function ratioDecimal(
+  width,
+  height
+){
+
+  if(
+    !width
+    ||
+    !height
+  ){
+
+    return "—";
+
+  }
+
+
+  return (
+    width /
+    height
+  ).toFixed(4);
+
+}
+
+</script>
+
+</body>
+</html>
